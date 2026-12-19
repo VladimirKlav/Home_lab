@@ -2,6 +2,8 @@ services:
   prometheus:
     image: prom/prometheus
     restart: unless-stopped
+    ports:
+      - "${TS_IP}:9090:9090"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prom-data:/prometheus
